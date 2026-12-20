@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flip-Flop Trace</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Sequential logic</b> <span>OFFLINE TOOL</span></nav>
+        <h1>Flip-Flop Trace</h1>
+        <p>
+          Simulate a D flip-flop with an asynchronous clear. Edit clock and data
+          bits to see exactly when Q changes.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label class="wide"
+          >Clock<textarea
+            rows="3"
+            name="clk"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+010101010101</textarea></label
+        ><label class="wide"
+          >Data D<textarea
+            rows="3"
+            name="data"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+011100100110</textarea></label
+        ><label class="wide"
+          >Clear<textarea
+            rows="3"
+            name="clear"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+000010000000</textarea></label
+        ><label
+          >Capture edge<select name="edge">
+            <option>Rising</option>
+            <option>Falling</option>
+          </select></label
+        ><label
+          >Initial Q<select name="initial">
+            <option>0</option>
+            <option>1</option>
+          </select></label
+        >
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Flip the D bit at step 1. Compare the captured Q on rising and falling
+          edges, then set clear high at the same step.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              Every character is one time step. The clock starts low before step
+              0. Active-high asynchronous clear wins over capture. A selected
+              edge samples the current D bit. This discrete model ignores setup,
+              hold and propagation delays.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
